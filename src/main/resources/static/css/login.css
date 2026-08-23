@@ -1,0 +1,371 @@
+:root {
+  --ink: #1b1b1f;
+  --ink-soft: #5b5a62;
+  --paper: #fbfaf8;
+  --panel: #ffffff;
+  --line: #e7e4dd;
+  --accent: #2f5d50;
+  --accent-soft: #e7efe9;
+  --gold: #b98a3d;
+  --danger: #c1443b;
+  --danger-soft: #fbe9e7;
+  --success: #2f5d50;
+  --success-soft: #e7efe9;
+  --radius: 18px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Full-page live video background, sits behind everything */
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+
+/* Dark gradient scrim over the whole page so both the corner copy
+   and the glass card stay readable against moving footage */
+.bg-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 78% 50%, rgba(15,28,24,0.35) 0%, rgba(15,28,24,0.72) 55%, rgba(10,18,16,0.88) 100%),
+    linear-gradient(180deg, rgba(10,18,16,0.35) 0%, rgba(10,18,16,0.15) 30%, rgba(10,18,16,0.55) 100%);
+}
+
+/* Welcome copy, pinned to the bottom-left of the full-screen video */
+.brand-corner {
+  position: fixed;
+  left: 56px;
+  bottom: 56px;
+  z-index: 1;
+  max-width: 420px;
+  color: #f4f1ea;
+  animation: rise 0.6s ease both;
+}
+
+.brand-corner .eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.brand-corner h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.22;
+  margin: 0 0 14px;
+}
+
+.brand-corner p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(244,241,234,0.78);
+  margin: 0;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Centered scene holding the floating sign-in card */
+.scene {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Glassmorphic sign-in card floating over the video */
+.panel-form.glass {
+  width: 100%;
+  max-width: 400px;
+  padding: 44px 40px;
+  border-radius: var(--radius);
+  background: rgba(27, 27, 31, 0.35);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(244, 241, 234, 0.18);
+  box-shadow: 0 30px 70px -25px rgba(0,0,0,0.55);
+  animation: rise 0.6s ease 0.1s both;
+}
+
+.login-form {
+  width: 100%;
+}
+
+.form-head {
+  margin-bottom: 26px;
+}
+
+.form-head h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: #fdfcfa;
+}
+
+.form-head p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(244,241,234,0.7);
+}
+
+/* Alert banners for Spring login errors / logout messages */
+.alert-error,
+.alert-success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.alert-error {
+  background: rgba(193, 68, 59, 0.18);
+  color: #ff9a90;
+  border: 1px solid rgba(193, 68, 59, 0.35);
+}
+
+.alert-success {
+  background: rgba(47, 93, 80, 0.25);
+  color: #9fd6c2;
+  border: 1px solid rgba(159, 214, 194, 0.3);
+}
+
+.field {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(244,241,234,0.9);
+  margin-bottom: 7px;
+}
+
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(244,241,234,0.25);
+  background: rgba(255,255,255,0.08);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: #fdfcfa;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.field input::placeholder {
+  color: rgba(244,241,234,0.45);
+}
+
+.field input:focus {
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.14);
+  box-shadow: 0 0 0 4px rgba(185, 138, 61, 0.18);
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 44px;
+}
+
+.toggle-pass {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(244,241,234,0.55);
+  padding: 6px;
+  display: flex;
+  border-radius: 6px;
+  transition: color 0.15s ease;
+}
+
+.toggle-pass:hover,
+.toggle-pass.active {
+  color: var(--gold);
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0 24px;
+  font-size: 13px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: rgba(244,241,234,0.75);
+  user-select: none;
+}
+
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox .box {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(244,241,234,0.3);
+  background: rgba(255,255,255,0.06);
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.checkbox input:checked + .box {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.checkbox input:checked + .box::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid #1b1b1f;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox input:focus-visible + .box {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.link-muted {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link-muted:hover {
+  text-decoration: underline;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: none;
+  background: #f4f1ea;
+  color: #1b1b1f;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--gold);
+  color: #1b1b1f;
+  box-shadow: 0 10px 24px -10px rgba(185, 138, 61, 0.55);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.signup-line {
+  text-align: center;
+  font-size: 13.5px;
+  color: rgba(244,241,234,0.7);
+  margin: 22px 0 0;
+}
+
+.signup-line a {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signup-line a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 780px) {
+  .brand-corner {
+    left: 24px;
+    right: 24px;
+    bottom: auto;
+    top: 32px;
+    max-width: none;
+  }
+  .brand-corner h1 {
+    font-size: 24px;
+  }
+  .brand-corner p {
+    display: none;
+  }
+  .scene {
+    align-items: flex-end;
+    padding-bottom: 32px;
+  }
+  .panel-form.glass {
+    padding: 32px 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-corner, .panel-form.glass { animation: none; }
+  * { transition: none !important; }
+}

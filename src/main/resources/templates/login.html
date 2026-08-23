@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In · FlameMantra</title>
+<link rel="stylesheet" th:href="@{/css/login.css}"
+	href="../static/css/login.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link
+	href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"
+	rel="stylesheet">
+</head>
+<body>
+
+	<video class="bg-video" autoplay muted loop playsinline>
+		<source th:src="@{/videos/livewallpaper/login_background.mp4}"
+			src="../static/videos/livewallpaper/login_background.mp4"
+			type="video/mp4">
+	</video>
+	<div class="bg-scrim"></div>
+
+
+
+	<div class="scene">
+		<div class="panel-form glass">
+			<form class="login-form" th:action="@{/login}" action="/login"
+				method="post" novalidate>
+
+				<div class="form-head">
+					<h2>Sign in</h2>
+					<p>Enter your details to continue.</p>
+				</div>
+
+				<!-- Error message, shown when ?error is present or model has "error" -->
+				<div class="alert-error" th:if="${error}">
+					<span th:text="${error}">Invalid username or password.</span>
+				</div>
+
+				<!-- Logout confirmation, shown when ?logout is present -->
+				<div class="alert-success" th:if="${logout}">
+					<span>You've been signed out.</span>
+				</div>
+
+				<label class="field"> <span class="field-label">Username
+						or Email</span> <input type="text" name="username"
+					placeholder="you@example.com" autocomplete="username" required>
+				</label> <label class="field"> <span class="field-label">Password</span>
+					<div class="password-wrap">
+						<input type="password" name="password" id="password"
+							placeholder="••••••••" autocomplete="current-password" required>
+						<button type="button" class="toggle-pass" id="togglePass"
+							aria-label="Show password">
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+								stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+								<circle cx="12" cy="12" r="3" /></svg>
+						</button>
+					</div>
+				</label>
+
+				<div class="row-between">
+					<label class="checkbox"> <input type="checkbox"
+						name="remember-me"> <span class="box"></span> <span>Remember
+							me</span>
+					</label> <a href="#" class="link-muted">Forgot password?</a>
+				</div>
+
+				<button type="submit" class="btn-primary">
+					<span>Sign in</span>
+				</button>
+
+				<p class="signup-line">
+					Don't have an account? <a th:href="@{/start}" href="/start">Create
+						one</a>
+				</p>
+			</form>
+		</div>
+	</div>
+
+	<script>
+  const togglePass = document.getElementById('togglePass');
+  const password = document.getElementById('password');
+  togglePass.addEventListener('click', () => {
+    const isHidden = password.type === 'password';
+    password.type = isHidden ? 'text' : 'password';
+    togglePass.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    togglePass.classList.toggle('active', isHidden);
+  });
+</script>
+</body>
+</html>

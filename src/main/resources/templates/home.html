@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlameMantra Stream</title>
+<link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+
+<div class="background"></div>
+
+<nav class="navbar">
+    <a th:href="@{/home}" class="logo">FlameMantra Stream</a>
+    <div class="menu">
+        <a th:href="@{/home}">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </div>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search videos...">
+        <button type="button" onclick="searchVideos()">🔍</button>
+    </div>
+    <a th:href="@{/login}" class="profile-button">
+        <span class="profile-icon">👤</span>
+    </a>
+</nav>
+
+<main class="main-content">
+
+    <section class="video-section">
+        <button class="scroll-btn left" type="button">‹</button>
+        <div class="video-grid" id="videoGrid">
+
+            <a th:href="@{/watch(series='solo-leveling', season=1, episode=1)}" class="video-card" data-title="Solo Leveling">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/solo-leveling-s1.jpg}" alt="Solo Leveling"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Solo Leveling</h2><p>Season 1 • Action • Fantasy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='battle-through-the-heavens', season=1, episode=1)}" class="video-card" data-title="Battle Through the Heavens">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/btth.jpg}" alt="Battle Through the Heavens"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Battle Through the Heavens</h2><p>Season 1 • Action • Fantasy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='kaiju-no-8', season=1, episode=1)}" class="video-card" data-title="Kaiju No. 8">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/kaiju-no-8.jpg}" alt="Kaiju No. 8"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Kaiju No. 8</h2><p>Season 1 • Action • Sci-Fi</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='naruto', season=1, episode=1)}" class="video-card" data-title="Naruto">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/Naruto.jpg}" alt="Naruto"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Naruto</h2><p>Season 1 • Action • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='naruto-team-7', season=1, episode=1)}" class="video-card" data-title="Naruto Team 7">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/Naruto-Team-7.png}" alt="Naruto Team 7"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Naruto Team 7</h2><p>Season 1 • Action • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='solo-leveling', season=2, episode=1)}" class="video-card" data-title="Solo Leveling S2">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/solo-leveling-s2.jpg}" alt="Solo Leveling Season 2"><span class="ep-badge">S2 E1</span></div>
+                <div class="video-details"><h2>Solo Leveling</h2><p>Season 2 • Action • Fantasy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='dojo', season=1, episode=1)}" class="video-card" data-title="Dojo">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/dojo.png}" alt="Dojo"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Dojo</h2><p>Season 1 • Action • Comedy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='dragon-ball', season=1, episode=1)}" class="video-card" data-title="Dragon Ball">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/dragon_ball.jpg}" alt="Dragon Ball"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Dragon Ball</h2><p>Season 1 • Action • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='girls', season=1, episode=1)}" class="video-card" data-title="Girls">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/girls.jpg}" alt="Girls"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Girls</h2><p>Season 1 • Slice of Life</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='infinity', season=1, episode=1)}" class="video-card" data-title="Infinity">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/infinity.png}" alt="Infinity"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Infinity</h2><p>Season 1 • Fantasy • Action</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='throne-of-seal', season=1, episode=1)}" class="video-card" data-title="Throne of Seal">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/throne_of_seal.jpg}" alt="Throne of Seal"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Throne of Seal</h2><p>Season 1 • Fantasy • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='attac-on-titan', season=1, episode=1)}" class="video-card" data-title="Attack On Titan">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/attac on titan.jpg}" alt="Attack On Titan"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Attack On Titan</h2><p>Season 1 • Action • Dark Fantasy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='bleach', season=1, episode=1)}" class="video-card" data-title="Bleach">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/bleach.jpg}" alt="Bleach"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Bleach</h2><p>Season 1 • Action • Supernatural</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='demon-slayer', season=1, episode=1)}" class="video-card" data-title="Demon Slayer">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/Demon_Slayer_part-1.jpg}" alt="Demon Slayer"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Demon Slayer</h2><p>Part 1 • Action • Fantasy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='demon-slayer', season=2, episode=1)}" class="video-card" data-title="Demon Slayer Part 2">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/Demo_Slayer_Part-2.jpg}" alt="Demon Slayer Part 2"><span class="ep-badge">S2 E1</span></div>
+                <div class="video-details"><h2>Demon Slayer</h2><p>Part 2 • Action • Fantasy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='jujutsu-kaisen', season=1, episode=1)}" class="video-card" data-title="Jujutsu Kaisen">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/jujutsu-kaisen.jpg}" alt="Jujutsu Kaisen"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Jujutsu Kaisen</h2><p>Season 1 • Action • Supernatural</p></div>
+            </a>
+
+        </div>
+        <button class="scroll-btn right" type="button">›</button>
+    </section>
+
+
+    <section class="video-section">
+        <button class="scroll-btn left" type="button">‹</button>
+        <div class="video-grid">
+
+            <a th:href="@{/watch(series='naruto', season=1, episode=1)}" class="video-card" data-title="Naruto">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/Naruto.jpg}" alt="Naruto"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Naruto</h2><p>Season 1 • Action • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='dragon-ball', season=1, episode=1)}" class="video-card" data-title="Dragon Ball">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/dragon_ball.jpg}" alt="Dragon Ball"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Dragon Ball</h2><p>Season 1 • Action • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='solo-leveling', season=1, episode=1)}" class="video-card" data-title="Solo Leveling">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/solo-leveling-s1.jpg}" alt="Solo Leveling"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Solo Leveling</h2><p>Season 1 • Action • Fantasy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='battle-through-the-heavens', season=1, episode=1)}" class="video-card" data-title="Battle Through the Heavens">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/btth.jpg}" alt="Battle Through the Heavens"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Battle Through the Heavens</h2><p>Season 1 • Action • Fantasy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='throne-of-seal', season=1, episode=1)}" class="video-card" data-title="Throne of Seal">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/throne_of_seal.jpg}" alt="Throne of Seal"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Throne of Seal</h2><p>Season 1 • Fantasy • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='infinity', season=1, episode=1)}" class="video-card" data-title="Infinity">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/infinity.png}" alt="Infinity"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Infinity</h2><p>Season 1 • Fantasy • Action</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='kaiju-no-8', season=1, episode=1)}" class="video-card" data-title="Kaiju No. 8">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/kaiju-no-8.jpg}" alt="Kaiju No. 8"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Kaiju No. 8</h2><p>Season 1 • Action • Sci-Fi</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='girls', season=1, episode=1)}" class="video-card" data-title="Girls">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/girls.jpg}" alt="Girls"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Girls</h2><p>Season 1 • Slice of Life</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='dojo', season=1, episode=1)}" class="video-card" data-title="Dojo">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/dojo.png}" alt="Dojo"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Dojo</h2><p>Season 1 • Action • Comedy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='naruto-team-7', season=1, episode=1)}" class="video-card" data-title="Naruto Team 7">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/Naruto-Team-7.png}" alt="Naruto Team 7"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Naruto Team 7</h2><p>Season 1 • Action • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='solo-leveling', season=2, episode=1)}" class="video-card" data-title="Solo Leveling S2">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/solo-leveling-s2.jpg}" alt="Solo Leveling Season 2"><span class="ep-badge">S2 E1</span></div>
+                <div class="video-details"><h2>Solo Leveling</h2><p>Season 2 • Action • Fantasy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='one-punch-man', season=1, episode=1)}" class="video-card" data-title="One Punch Man">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/one-punch-man.jpg}" alt="One Punch Man"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>One Punch Man</h2><p>Season 1 • Action • Comedy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='doremon', season=1, episode=1)}" class="video-card" data-title="Doremon">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/Doremon.png}" alt="Doremon"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Doremon</h2><p>Season 1 • Comedy • Family</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='soul-land', season=1, episode=1)}" class="video-card" data-title="Soul Land">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/soul-land.jpg}" alt="Soul Land"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Soul Land</h2><p>Season 1 • Fantasy • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='shinchan', season=1, episode=1)}" class="video-card" data-title="Shinchan">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/shinchan.jpg}" alt="Shinchan"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Shinchan</h2><p>Season 1 • Comedy • Family</p></div>
+            </a>
+
+        </div>
+        <button class="scroll-btn right" type="button">›</button>
+    </section>
+
+
+    <section class="video-section">
+        <button class="scroll-btn left" type="button">‹</button>
+        <div class="video-grid">
+
+            <a th:href="@{/watch(series='girls', season=1, episode=1)}" class="video-card" data-title="Girls">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/girls.jpg}" alt="Girls"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Girls</h2><p>Season 1 • Slice of Life</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='infinity', season=1, episode=1)}" class="video-card" data-title="Infinity">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/infinity.png}" alt="Infinity"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Infinity</h2><p>Season 1 • Fantasy • Action</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='dojo', season=1, episode=1)}" class="video-card" data-title="Dojo">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/dojo.png}" alt="Dojo"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Dojo</h2><p>Season 1 • Action • Comedy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='dragon-ball', season=1, episode=1)}" class="video-card" data-title="Dragon Ball">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/dragon_ball.jpg}" alt="Dragon Ball"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Dragon Ball</h2><p>Season 1 • Action • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='throne-of-seal', season=1, episode=1)}" class="video-card" data-title="Throne of Seal">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/throne_of_seal.jpg}" alt="Throne of Seal"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Throne of Seal</h2><p>Season 1 • Fantasy • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='naruto', season=1, episode=1)}" class="video-card" data-title="Naruto">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/Naruto.jpg}" alt="Naruto"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Naruto</h2><p>Season 1 • Action • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='naruto-team-7', season=1, episode=1)}" class="video-card" data-title="Naruto Team 7">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/Naruto-Team-7.png}" alt="Naruto Team 7"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Naruto Team 7</h2><p>Season 1 • Action • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='solo-leveling', season=1, episode=1)}" class="video-card" data-title="Solo Leveling">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/solo-leveling-s1.jpg}" alt="Solo Leveling"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Solo Leveling</h2><p>Season 1 • Action • Fantasy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='solo-leveling', season=2, episode=1)}" class="video-card" data-title="Solo Leveling S2">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/solo-leveling-s2.jpg}" alt="Solo Leveling Season 2"><span class="ep-badge">S2 E1</span></div>
+                <div class="video-details"><h2>Solo Leveling</h2><p>Season 2 • Action • Fantasy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='battle-through-the-heavens', season=1, episode=1)}" class="video-card" data-title="Battle Through the Heavens">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/btth.jpg}" alt="Battle Through the Heavens"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Battle Through the Heavens</h2><p>Season 1 • Action • Fantasy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='kaiju-no-8', season=1, episode=1)}" class="video-card" data-title="Kaiju No. 8">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/kaiju-no-8.jpg}" alt="Kaiju No. 8"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Kaiju No. 8</h2><p>Season 1 • Action • Sci-Fi</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='pain-nagato', season=1, episode=1)}" class="video-card" data-title="Pain Nagato">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/pain-nagato.jpg}" alt="Pain Nagato"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Pain Nagato</h2><p>Season 1 • Action • Adventure</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='silver-wolf', season=1, episode=1)}" class="video-card" data-title="Silver Wolf">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/silver-wolf.jpg}" alt="Silver Wolf"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Silver Wolf</h2><p>Season 1 • Fantasy • Action</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='tara-gan', season=1, episode=1)}" class="video-card" data-title="Tara Gan">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/tara-gan.jpg}" alt="Tara Gan"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Tara Gan</h2><p>Season 1 • Action • Fantasy</p></div>
+            </a>
+
+            <a th:href="@{/watch(series='jooheon', season=1, episode=1)}" class="video-card" data-title="Jooheon">
+                <div class="thumb"><img th:src="@{/images/Thumbnail/jooheon.jpg}" alt="Jooheon"><span class="ep-badge">S1 E1</span></div>
+                <div class="video-details"><h2>Jooheon</h2><p>Season 1 • Drama • Slice of Life</p></div>
+            </a>
+
+        </div>
+        <button class="scroll-btn right" type="button">›</button>
+    </section>
+
+    <div class="pagination">
+        <button class="page-btn prev" type="button" id="prevPageBtn">‹ Previous</button>
+        <button class="page-btn active" type="button">1</button>
+        <button class="page-btn" type="button">2</button>
+        <button class="page-btn" type="button">3</button>
+        <button class="page-btn next" type="button" id="nextPageBtn">Next ▶</button>
+    </div>
+
+</main>
+
+<script>
+    function searchVideos() {
+        const search = document.getElementById("searchInput").value.toLowerCase().trim();
+        document.querySelectorAll(".video-card").forEach(function (card) {
+            const title = card.getAttribute("data-title").toLowerCase();
+            card.style.display = title.includes(search) ? "" : "none";
+        });
+    }
+    document.getElementById("searchInput").addEventListener("keyup", searchVideos);
+
+    document.querySelectorAll(".page-btn:not(.next):not(.prev)").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            document.querySelectorAll(".page-btn:not(.next):not(.prev)").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+        });
+    });
+
+    document.getElementById("nextPageBtn").addEventListener("click", function () {
+        const active = document.querySelector(".page-btn.active");
+        const next = active && active.nextElementSibling && !active.nextElementSibling.classList.contains("next")
+            ? active.nextElementSibling : null;
+        if (next) {
+            active.classList.remove("active");
+            next.classList.add("active");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("prevPageBtn").addEventListener("click", function () {
+        const active = document.querySelector(".page-btn.active");
+        const prev = active && active.previousElementSibling && !active.previousElementSibling.classList.contains("prev")
+            ? active.previousElementSibling : null;
+        if (prev) {
+            active.classList.remove("active");
+            prev.classList.add("active");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* HORIZONTAL SCROLL ARROWS */
+    document.querySelectorAll(".video-section").forEach(function (section) {
+        const grid = section.querySelector(".video-grid");
+        const leftBtn = section.querySelector(".scroll-btn.left");
+        const rightBtn = section.querySelector(".scroll-btn.right");
+        if (!grid || !leftBtn || !rightBtn) return;
+
+        function updateArrows() {
+            leftBtn.classList.toggle("hide", grid.scrollLeft <= 5);
+            rightBtn.classList.toggle("hide", grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 5);
+        }
+
+        rightBtn.addEventListener("click", function () {
+            grid.scrollBy({ left: grid.clientWidth * 0.8, behavior: "smooth" });
+        });
+        leftBtn.addEventListener("click", function () {
+            grid.scrollBy({ left: -grid.clientWidth * 0.8, behavior: "smooth" });
+        });
+
+        grid.addEventListener("scroll", updateArrows);
+        updateArrows();
+    });
+</script>
+
+</body>
+</html>
